@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Memory Wall · Admin</title>
+  <link rel="icon" href="assets/logo.png?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div id="gate" class="gate">
+    <img src="assets/logo.png?v=2" alt="DevFest Adana">
+    <p data-gate-msg>Yükleniyor…</p>
+    <button data-gate-login class="btn primary" hidden>Google ile giriş yap</button>
+  </div>
+
+  <div id="panel" hidden>
+    <header class="top">
+      <img src="assets/logo.png?v=2" alt="DevFest Adana" class="logo">
+      <div class="stats">
+        <span><b id="countAll">0</b> anı</span>
+        <span><b id="countVisible">0</b> görünür</span>
+        <span><b id="countHidden">0</b> gizli</span>
+        <span><b id="countFeatured">0</b>/6 seçili</span>
+      </div>
+      <nav>
+        <a class="btn" href="qr.html" target="_blank">QR ekranı</a>
+        <a class="btn primary" href="show.html" target="_blank">Gösterimi aç</a>
+        <button id="logoutBtn" class="btn ghost">Çıkış</button>
+      </nav>
+    </header>
+
+    <div class="filters">
+      <button class="chip active" data-filter="all">Tümü</button>
+      <button class="chip" data-filter="visible">Görünür</button>
+      <button class="chip" data-filter="hidden">Gizli</button>
+      <button class="chip" data-filter="featured">Seçilenler</button>
+    </div>
+
+    <p id="empty" class="empty" hidden>Henüz anı yok. QR ekranını açıp paylaşmaya başlayın.</p>
+    <main id="grid" class="grid"></main>
+  </div>
+
+  <dialog id="lightbox">
+    <img id="lightboxImg" alt="">
+    <form method="dialog"><button class="btn">Kapat</button></form>
+  </dialog>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0f">
+  <title>DevFest Adana 2026 · Bugünden bir anı bırak</title>
+  <link rel="icon" href="assets/logo.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/upload.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand"><img src="assets/logo.png?v=2" alt="DevFest Adana"></header>
+
+    <!-- 1. Giriş -->
+    <section id="intro" class="screen">
+      <div class="dots"><i class="b"></i><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <h1>Bugünden bir <em>anı</em> bırak</h1>
+      <p class="lead">Bu günün hikâyesini birlikte yazıyoruz.<br>Gözünden bir kare paylaş.</p>
+      <button id="startBtn" class="btn primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg> Kamerayı aç</button>
+      <label class="btn ghost">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg> Galeriden seç
+        <input id="galleryInput" type="file" accept="image/*" hidden>
+      </label>
+    </section>
+
+    <!-- 2. Kamera -->
+    <section id="camera" class="screen camera" hidden>
+      <div class="viewfinder">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="frame-corners"></div>
+      </div>
+      <div class="cam-controls">
+        <label class="round small" title="Galeriden seç">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <circle cx="9" cy="9" r="2"/>
+            <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>
+          </svg>
+          <input id="galleryInput2" type="file" accept="image/*" hidden>
+        </label>
+        <button id="shutterBtn" class="shutter" aria-label="Fotoğraf çek"></button>
+        <button id="flipBtn" class="round small" aria-label="Kamerayı çevir">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4"/>
+            <path d="M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2b. Kamera izni yok -->
+    <section id="nocam" class="screen" hidden>
+      <h2>Kameraya erişemedik</h2>
+      <p class="lead">Sorun değil. Telefonunun kamerasıyla çekebilir ya da galeriden seçebilirsin.</p>
+      <label class="btn primary">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg> Fotoğraf çek / seç
+        <input id="fallbackInput" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <button class="btn ghost" data-retry-camera>Kamerayı tekrar dene</button>
+    </section>
+
+    <!-- 3. Önizleme -->
+    <section id="preview" class="screen" hidden>
+      <div class="photo-frame"><img id="previewImg" alt="Önizleme"></div>
+      <div class="row">
+        <button id="retakeBtn" class="btn ghost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Tekrar çek</button>
+        <button id="sendBtn" class="btn primary">Gönder <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
+      </div>
+    </section>
+
+    <!-- 4. Gönderiliyor -->
+    <section id="sending" class="screen" hidden>
+      <div class="loader"><i class="b"></i><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <p class="lead">Anın gönderiliyor…</p>
+      <div class="progress"><div id="progressBar"></div></div>
+    </section>
+
+    <!-- 5. Teşekkürler -->
+    <section id="thanks" class="screen" hidden>
+      <div class="check">
+        <svg class="heart" viewBox="2 3 20 18.4" aria-hidden="true">
+          <defs>
+            <clipPath id="heartClip">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </clipPath>
+          </defs>
+          <g clip-path="url(#heartClip)">
+            <rect x="0" y="0" width="12" height="12" fill="#ea4335"/>
+            <rect x="12" y="0" width="12" height="12" fill="#fbbc04"/>
+            <rect x="0" y="12" width="12" height="12" fill="#4285f4"/>
+            <rect x="12" y="12" width="12" height="12" fill="#34a853"/>
+          </g>
+        </svg>
+      </div>
+      <h1>Teşekkürler!</h1>
+      <p class="lead">Anın hikâyeye eklendi.<br>Gün sonunda büyük ekranda görüşürüz.</p>
+      <button id="againBtn" class="btn primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg> Bir anı daha bırak</button>
+    </section>
+
+    <!-- Hata -->
+    <section id="error" class="screen" hidden>
+      <h2>Bir şeyler ters gitti</h2>
+      <p id="errorMsg" class="lead">Bağlantını kontrol edip tekrar dene.</p>
+      <button id="retrySendBtn" class="btn primary">Tekrar gönder</button>
+      <button class="btn ghost" data-restart>Baştan başla</button>
+    </section>
+  </main>
+
+  <canvas id="captureCanvas" hidden></canvas>
+  <script type="module" src="js/upload.js"></script>
+</body>
+</html>

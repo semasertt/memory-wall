@@ -1,0 +1,10 @@
+.firebase/
+node_modules/
+*.log
+.env*
+.claude/
+
+# yerel taslaklar ve kaynak dosyalar
+reference/
+Claude outputs/
+DevFest'26_Post*.png
